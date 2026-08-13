@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahamudur Rahman | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #0bc5ea;
+            --text-color: #2d3748;
+            --bg-color: #f7fafc;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2a4365 100%);
+            color: var(--white);
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        /* Profile Picture Style */
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%; /* গোলাকার করার জন্য */
+            object-fit: cover;
+            border: 5px solid var(--secondary-color);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        /* About Section */
+        .about-card, .skill-card, .edu-card, .exp-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .personal-info ul {
+            list-style: none;
+        }
+
+        .personal-info li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .personal-info i {
+            color: var(--primary-color);
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        /* Experience & Education */
+        .exp-card h3, .edu-card h3 {
+            color: var(--primary-color);
+        }
+
+        .exp-card .date, .edu-card .date {
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .exp-card ul {
+            margin-top: 1rem;
+            margin-left: 20px;
+        }
+
+        /* Skills */
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background-color: #e2e8f0;
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Contact */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+
+        .contact-item i {
+            color: var(--secondary-color);
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Simplified for mobile */
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .profile-pic {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Mahamudur Rahman</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <!-- এখানে আপনার ছবির নাম দিতে হবে -->
+            <img src="profile.jpg" alt="Mahamudur Rahman" class="profile-pic">
+            <h1>Mahamudur Rahman</h1>
+            <p>Data Entry Operator | Sales Representative | Physics Graduate</p>
+            <a href="#contact" class="btn">Get In Touch</a>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">Career Objective & Biography</h2>
+            <div class="grid-2">
+                <div class="about-card">
+                    <h3>Objective</h3>
+                    <p>A hardworking individual looking for a challenging position where I can showcase my skills and contribute to the growth of the organization. I would like to enhance my technical and soft skills by taking up challenging assignments and expanding my knowledge.</p>
+                </div>
+                <div class="about-card personal-info">
+                    <h3>Personal Information</h3>
+                    <ul>
+                        <li><i class="fas fa-user"></i> <strong>Father:</strong> Md. Humaun Kabir</li>
+                        <li><i class="fas fa-user"></i> <strong>Mother:</strong> Beauty Khanam</li>
+                        <li><i class="fas fa-birthday-cake"></i> <strong>DOB:</strong> 10/04/1999</li>
+                        <li><i class="fas fa-flag"></i> <strong>Nationality:</strong> Bangladeshi</li>
+                        <li><i class="fas fa-tint"></i> <strong>Blood Group:</strong> B+(ve)</li>
+                        <li><i class="fas fa-ring"></i> <strong>Marital Status:</strong> Single</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="exp-card">
+                <div class="exp-card">
+                    <span class="date">April 2026 - Working</span>
+                    <h3>Data Entry Operator (DEO)</h3>
+                    <p><strong>ldd4ig Phase 2, U.N.D.P.</strong></p>
+                    <ul>
+                        <li><strong>Data Entry & Management:</strong> Accurately inputted, updated, and maintained alpha-numeric data into govt. site land.gov.bd.</li>
+                        <li><strong>Data Verification:</strong> Reviewed incoming source files for errors.</li>
+                    </ul>
+                </div>
+                <div class="exp-card">
+                    <span class="date">Dec 2024 - June 2025</span>
+                    <h3>Sales Representative</h3>
+                    <p><strong>G.K. Pharma</strong></p>
+                    <ul>
+                        <li>Visit veterinary doctors to present company products.</li>
+                        <li>Collect orders from veterinary chemist shops.</li>
+                        <li>Coordinate timely order fulfillment.</li>
+                        <li>Provide feedback and insights to improve services.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education">
+            <h2 class="section-title">Education</h2>
+            <div class="grid-2">
+                <div class="edu-card">
+                    <span class="date">2022</span>
+                    <h3>Master of Science in Physics</h3>
+                    <p>National University</p>
+                    <p>Institute: Govt. Michael Madhusudan College, Jashore</p>
+                    <p><strong>CGPA:</strong> 3.00 / 4.00</p>
+                </div>
+                <div class="edu-card">
+                    <span class="date">2021</span>
+                    <h3>Bachelor of Science in Physics</h3>
+                    <p>National University</p>
+                    <p><strong>CGPA:</strong> 2.80 / 4.00</p>
+                </div>
+                <div class="edu-card">
+                    <span class="date">2016</span>
+                    <h3>Higher Secondary Certificate (HSC)</h3>
+                    <p>Khulna Public College, Khulna (Science Group, Board: Jashore)</p>
+                    <p><strong>CGPA:</strong> 4.17 / 5.00</p>
+                </div>
+                <div class="edu-card">
+                    <span class="date">2014</span>
+                    <h3>Secondary School Certificate (SSC)</h3>
+                    <p>Chahuri Purulia Secondary School (Science Group, Board: Jashore)</p>
+                    <p><strong>CGPA:</strong> 5.00 / 5.00</p>
+                </div>
+            </div>
+            <div class="edu-card" style="margin-top: 1rem;">
+                <h3>Additional Training</h3>
+                <p>6 months course in Computer Office Applications.</p>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2 class="section-title">Skills & Languages</h2>
+            <div class="grid-2">
+                <div class="skill-card">
+                    <h3>Computer & Technical Skills</h3>
+                    <div class="skill-tags">
+                        <span class="tag">MS Word</span>
+                        <span class="tag">MS Excel</span>
+                        <span class="tag">PowerPoint</span>
+                        <span class="tag">Photoshop</span>
+                        <span class="tag">Internet Browsing</span>
+                        <span class="tag">Typing</span>
+                        <span class="tag">MS Office Suite</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Soft Skills</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Quick decision making</span>
+                        <span class="tag">Strong interpersonal skills</span>
+                        <span class="tag">Communication skills</span>
+                        <span class="tag">Leadership</span>
+                        <span class="tag">Team management</span>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-card" style="margin-top: 1rem;">
+                <h3>Languages</h3>
+                <p><i class="fas fa-language"></i> <strong>Bangla:</strong> Native</p>
+                <p><i class="fas fa-language"></i> <strong>English:</strong> Fluent</p>
+            </div>
+            <div class="skill-card" style="margin-top: 1rem;">
+                <h3>Extra Curriculum Activities</h3>
+                <p><i class="fas fa-users"></i> Rover Scout (2017-2020)</p>
+                <p><i class="fas fa-microphone"></i> Debating Club (2018-2021)</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2 class="section-title">Contact Me</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <strong>Phone:</strong><br>
+                        01568871644 / 01954371837
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email:</strong><br>
+                        <a href="mailto:mahamudurh32@gmail.com">mahamudurh32@gmail.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Address:</strong><br>
+                        Village: Chandrapur, P.O.: Chachuri Purulia-7500, P.S.: Kalia, District: Narail
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 Mahamudur Rahman. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
